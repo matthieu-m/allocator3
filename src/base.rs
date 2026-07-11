@@ -104,3 +104,15 @@ pub unsafe trait AllocatorBase {
 //
 //  It is much simpler, for everyone involved, to instead offer one `maximize_layout` function, and then require that
 //  the exact layout passed to the previous allocation call is also used to describe the memory block in the next one.
+//
+//
+//  ##  Zero layout
+//
+//  A user may pass a layout with a size of zero.
+//
+//  This is a convenience feature. It is expected that there will be far fewer implementations of `Allocator` than there
+//  will be users of `Allocator`, and therefore the burden is deliberately shifted to implementations.
+//
+//  It is a quality of implementation detail whether an allocation then occurs, or not. Ideally, an implementation
+//  should return a dangling pointer in such conditions, rather than actually allocating memory, but it is permissible
+//  for an implementation to allocate a minimum-sized block instead.

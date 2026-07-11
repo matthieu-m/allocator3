@@ -4,6 +4,19 @@
 //! the crate is split into multiple traits, so that the design of each piece of functionality can be justified and
 //! discussed separately.
 //!
+//! #   Memory blocks
+//!
+//! An implementation of `Allocator` manages memory blocks into an underlying memory pool.
+//!
+//! These memory blocks are identified by a `NonNull<u8>` pointer, and their alignment and size are described by a
+//! `Layout` value.
+//!
+//! The pointers returned by an implementation of `Allocator` are guaranteed to have exclusive access to the memory
+//! blocks they point to, for the lifetime of said memory blocks. This does not, however, mean that the pointers are
+//! guaranteed not to be equal. In the special case of zero-sized memory blocks, multiple pointers may point to the
+//! same address whilst still providing exclusive access to their memory blocks, since the memory blocks are zero-sized.
+//!
+//!
 //! #   Compatibility
 //!
 //! A memory block B which can be grown, shrunk, or deallocated by an instance X of an allocator is said to be
