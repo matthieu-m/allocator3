@@ -1,0 +1,12 @@
+[package]
+name = "allocator3"
+version = "0.1.0"
+authors = ["Matthieu M. <matthieum.147192@gmail.com>"]
+edition = "2024"
+description = "Experimental allocator design"
+repository = "https://github.com/matthieu-m/allocator3"
+license = "MIT OR Apache-2.0"
+keywords = ["experimental", "allocator"]
+categories = ["no-std", "no-std::no-alloc", "memory-management"]
+
+[dependencies]
